@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>실데이터 대시보드</title>
+  <style>
+    body { max-width: 1080px; margin: 24px auto; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+    .card { border:1px solid #e9e9e9; padding:16px; border-radius:12px; margin-bottom:16px; }
+    img { width:100%; height:auto; display:block; }
+    .filters { display:flex; gap:12px; align-items:center; margin: 12px 0 20px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <h1>전국 친환경차 실데이터 대시보드</h1>
+
+  <form class="filters" method="get" action="/">
+    <label>지역
+      <select name="region">
+        {% for r in regions %}
+          <option value="{{ r }}" {% if region == r %}selected{% endif %}>{{ r }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">적용</button>
+  </form>
+
+  <div class="card">
+    <h2>시도별 전기차 충전소 수 Top10 (실데이터)</h2>
+    <img src="/plot/real/chargers_top10.png" alt="real_chargers_top10">
+  </div>
+
+  <div class="card">
+    <h2>시도별 자동차 등록대수 Top10 (실데이터)</h2>
+    <img src="/plot/real/register_top10.png" alt="real_register_top10">
+  </div>
+
+  <div class="card">
+    <p style="color:#666">💡 공공데이터포털 없이: 통계누리(엑셀) + 세이프맵(API) 조합으로 구성</p>
+  </div>
+</body>
+</html>
